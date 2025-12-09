@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袁凯 - 个人介绍</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 通用样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 2.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+        }
+        
+        /* 导航栏样式补充（若style.css缺失） */
+        .nav {
+            background-color: #2c3e50;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-item a:hover {
+            color: #3498db;
+        }
+        
+        /* 个人介绍内容样式 */
+        .intro-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .intro-img-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .intro-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+        
+        .intro-avatar:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .school-img {
+            width: 280px;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .school-img-desc {
+            text-align: center;
+            margin-top: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .intro-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .intro-text h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1.2rem;
+        }
+        
+        .intro-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        /* 返回顶部按钮样式 */
+        .back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background-color: #3498db;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .back-top.show {
+            opacity: 1;
+        }
+        
+        /* 响应式调整 */
+        @media screen and (max-width: 768px) {
+            .intro-content {
+                flex-direction: column;
+                padding: 1.5rem;
+                text-align: center;
+            }
+            
+            .intro-avatar {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .school-img {
+                width: 240px;
+                height: 150px;
+            }
+            
+            .intro-text h3 {
+                font-size: 1.5rem;
+            }
+            
+            .nav-list {
+                gap: 1rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .title {
+                font-size: 1.7rem;
+            }
+            
+            .intro-text {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">袁凯的作品集</div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="intro.html">个人介绍</a></li>
+                <li class="nav-item"><a href="skills.html">技能展示</a></li>
+                <li class="nav-item"><a href="projects.html">项目作品</a></li>
+                <li class="nav-item"><a href="contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 个人介绍内容 -->
+    <div class="container">
+        <h2 class="title">个人介绍</h2>
+        <div class="intro-wrapper">
+            <div class="intro-content">
+                <!-- 图片组（头像+南宁学院图片） -->
+                <div class="intro-img-group">
+                    <img src="C:\Users\27803\Desktop\凉爽作业\蔡徐坤.jpeg" alt="袁凯的头像" class="intro-avatar">
+                    <img src="C:\Users\27803\Desktop\凉爽作业\南宁.jpg" alt="南宁学院" class="school-img">
+                    <p class="school-img-desc">青秀山风光</p>
+                </div>
+                
+                <!-- 文字内容 -->
+                <div class="intro-text">
+                    <h3>袁凯</h3>
+                    <p>院校：南宁学院</p>
+                    <p>专业：大数据管理与应用</p>
+                    <p>我是一名大数据方向的在校学生，专注于数据处理、数据分析与可视化领域的学习与实践。熟悉Python数据分析生态（Pandas、NumPy、Matplotlib）、数据库技术（MySQL、MongoDB）以及数据可视化工具（ECharts、Tableau）。</p>
+                    <p>热爱用数据解决实际问题，对数据背后的规律和价值充满探索欲，同时也在学习前端技术以实现更灵活的数据分析成果展示。在校期间参与过校园数据相关的分析项目，具备一定的团队协作和项目实践能力。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-top" id="backTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // 返回顶部功能
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backTop.classList.add('show');
+            } else {
+                backTop.classList.remove('show');
+            }
+        });
+        
+        backTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
